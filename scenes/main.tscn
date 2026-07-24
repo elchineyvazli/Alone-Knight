@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ccar0c6jndea0"]
+
+[ext_resource type="Script" uid="uid://chdo82gmrf4n6" path="res://scripts/main/main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://cifh3tmg88dde" path="res://scripts/main/arena.gd" id="2_arena"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/mobile_controls.tscn" id="4_ui"]
+
+[node name="Main" type="Node2D" unique_id=602478884]
+script = ExtResource("1_main")
+
+[node name="Arena" type="Node2D" parent="." unique_id=1739578588]
+script = ExtResource("2_arena")
+
+[node name="Player" parent="." unique_id=1026683759 instance=ExtResource("3_player")]
+
+[node name="MobileControls" parent="." unique_id=1703333289 instance=ExtResource("4_ui")]
