@@ -1,106 +1,17 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
-[ext_resource type="Script" path="res://scripts/ui/virtual_joystick.gd" id="1_joystick"]
-[ext_resource type="Script" path="res://scripts/ui/action_button.gd" id="2_button"]
-[ext_resource type="Script" path="res://scripts/ui/status_label.gd" id="3_status"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/top_hud.tscn" id="1_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/controls/combat_controls.tscn" id="2_controls"]
+[ext_resource type="PackedScene" path="res://scenes/ui/results/run_result_screen.tscn" id="3_result"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause/pause_overlay.tscn" id="4_pause"]
 
 [node name="MobileControls" type="CanvasLayer"]
 layer = 10
 
-[node name="Root" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+[node name="TopHUD" parent="." instance=ExtResource("1_hud")]
 
-[node name="Title" type="Label" parent="Root"]
-layout_mode = 0
-offset_left = 24.0
-offset_top = 18.0
-offset_right = 510.0
-offset_bottom = 48.0
-theme_override_colors/font_color = Color(0.84, 0.90, 0.94, 1)
-theme_override_font_sizes/font_size = 22
-text = "ALONE KNIGHT — CHARACTER PROTOTYPE"
+[node name="CombatControls" parent="." instance=ExtResource("2_controls")]
 
-[node name="Hint" type="Label" parent="Root"]
-layout_mode = 0
-offset_left = 24.0
-offset_top = 51.0
-offset_right = 760.0
-offset_bottom = 78.0
-theme_override_colors/font_color = Color(0.66, 0.73, 0.78, 1)
-theme_override_font_sizes/font_size = 15
-text = "WASD / Joystick • Space/J Attack • Shift/K Guard • Q/B Berserk"
+[node name="ResultScreen" parent="." instance=ExtResource("3_result")]
 
-[node name="Status" type="Label" parent="Root"]
-layout_mode = 0
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -180.0
-offset_top = 20.0
-offset_right = -24.0
-offset_bottom = 82.0
-theme_override_colors/font_color = Color(0.84, 0.90, 0.94, 1)
-theme_override_font_sizes/font_size = 16
-text = "STATE: FREE\nSPEED: 0"
-horizontal_alignment = 2
-script = ExtResource("3_status")
-
-[node name="Joystick" type="Control" parent="Root"]
-layout_mode = 0
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 30.0
-offset_top = -210.0
-offset_right = 210.0
-offset_bottom = -30.0
-script = ExtResource("1_joystick")
-
-[node name="Attack" type="Button" parent="Root"]
-layout_mode = 0
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -154.0
-offset_top = -154.0
-offset_right = -28.0
-offset_bottom = -28.0
-theme_override_font_sizes/font_size = 18
-text = "ATTACK"
-script = ExtResource("2_button")
-action_name = &"attack"
-
-[node name="Guard" type="Button" parent="Root"]
-layout_mode = 0
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -292.0
-offset_top = -132.0
-offset_right = -174.0
-offset_bottom = -34.0
-theme_override_font_sizes/font_size = 17
-text = "GUARD"
-script = ExtResource("2_button")
-action_name = &"guard"
-
-[node name="Berserk" type="Button" parent="Root"]
-layout_mode = 0
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -210.0
-offset_top = -250.0
-offset_right = -70.0
-offset_bottom = -170.0
-theme_override_font_sizes/font_size = 17
-text = "BERSERK"
-script = ExtResource("2_button")
-action_name = &"berserk"
+[node name="PauseOverlay" parent="." instance=ExtResource("4_pause")]

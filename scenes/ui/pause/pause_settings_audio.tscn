@@ -1,0 +1,89 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/settings_audio_controller.gd" id="1_controller"]
+
+[node name="Audio" type="Control"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 78.0
+offset_right = 438.0
+offset_bottom = 250.0
+mouse_filter = 2
+script = ExtResource("1_controller")
+
+[node name="Card" type="Control" parent="."]
+
+[node name="Header" type="Label" parent="Card"]
+offset_right = 390.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.72, 0.80, 0.84, 1)
+text = "AUDIO"
+
+[node name="MasterLabel" type="Label" parent="Card"]
+offset_top = 42.0
+offset_right = 104.0
+offset_bottom = 68.0
+text = "MASTER"
+
+[node name="Master" type="HSlider" parent="Card"]
+offset_left = 110.0
+offset_top = 42.0
+offset_right = 332.0
+offset_bottom = 68.0
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MasterValue" type="Label" parent="Card"]
+offset_left = 338.0
+offset_top = 42.0
+offset_right = 390.0
+offset_bottom = 68.0
+text = "100%"
+horizontal_alignment = 2
+
+[node name="MusicLabel" type="Label" parent="Card"]
+offset_top = 84.0
+offset_right = 104.0
+offset_bottom = 110.0
+text = "MUSIC"
+
+[node name="Music" type="HSlider" parent="Card"]
+offset_left = 110.0
+offset_top = 84.0
+offset_right = 332.0
+offset_bottom = 110.0
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="MusicValue" type="Label" parent="Card"]
+offset_left = 338.0
+offset_top = 84.0
+offset_right = 390.0
+offset_bottom = 110.0
+text = "80%"
+horizontal_alignment = 2
+
+[node name="EffectsLabel" type="Label" parent="Card"]
+offset_top = 126.0
+offset_right = 104.0
+offset_bottom = 152.0
+text = "EFFECTS"
+
+[node name="Effects" type="HSlider" parent="Card"]
+offset_left = 110.0
+offset_top = 126.0
+offset_right = 332.0
+offset_bottom = 152.0
+max_value = 1.0
+step = 0.05
+value = 0.9
+
+[node name="EffectsValue" type="Label" parent="Card"]
+offset_left = 338.0
+offset_top = 126.0
+offset_right = 390.0
+offset_bottom = 152.0
+text = "90%"
+horizontal_alignment = 2

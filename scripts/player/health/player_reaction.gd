@@ -12,6 +12,7 @@ var state_timer: float = 0.0
 
 var view: PlayerReactionView = PlayerReactionView.new()
 
+
 func configure(
 	player_body: CharacterBody2D,
 	player_combat: PlayerCombat,
@@ -25,22 +26,33 @@ func configure(
 	stats = player_stats
 	spawn_position = body.global_position
 
-	view.configure(character_visual)
+	view.configure(
+		character_visual
+	)
 
 	defense.damage_resolved.connect(
 		_on_damage_resolved
 	)
+
 	defense.player_depleted.connect(
 		_on_player_depleted
 	)
 
+
 func tick(delta: float) -> void:
 	view.tick(delta)
-	state_timer = maxf(0.0, state_timer - delta)
+
+	state_timer = maxf(
+		0.0,
+		state_timer - delta
+	)
 
 	var state: int = combat.current_state()
 
-	if state == PlayerState.HURT and state_timer <= 0.0:
+	if (
+		state == PlayerState.HURT
+		and state_timer <= 0.0
+	):
 		_recover()
 
 	elif (
@@ -49,8 +61,6 @@ func tick(delta: float) -> void:
 	):
 		_recover()
 
-	elif state == PlayerState.DEAD and state_timer <= 0.0:
-		_respawn()
 
 func owns_motion() -> bool:
 	var state: int = combat.current_state()
@@ -61,23 +71,60 @@ func owns_motion() -> bool:
 		or state == PlayerState.DEAD
 	)
 
+
 func apply_motion(delta: float) -> void:
 	body.velocity = knockback_velocity
 	body.move_and_slide()
 
-	knockback_velocity = knockback_velocity.move_toward(
-		Vector2.ZERO,
-		stats.player_knockback_drag * delta
+	knockback_velocity = (
+		knockback_velocity.move_toward(
+			Vector2.ZERO,
+			stats.player_knockback_drag * delta
+		)
 	)
 
+
 func rotation_offset() -> float:
-	return view.rotation_offset(combat.current_state())
+	return view.rotation_offset(
+		combat.current_state()
+	)
+
 
 func visual_scale() -> Vector2:
-	return view.visual_scale(combat.current_state())
+	return view.visual_scale(
+		combat.current_state()
+	)
+
 
 func visual_tint() -> Color:
-	return view.visual_tint(combat.current_state())
+	return view.visual_tint(
+		combat.current_state()
+	)
+
+
+func revive() -> void:
+	body.global_position = spawn_position
+	body.velocity = Vector2.ZERO
+
+	body.collision_layer = 1
+	body.collision_mask = 2
+
+	defense.reset_health()
+
+	defense.start_invulnerability(
+		stats.respawn_invulnerability_time
+	)
+
+	defense.set_hurtbox_active(true)
+
+	knockback_velocity = Vector2.ZERO
+	state_timer = 0.0
+
+	view.reset()
+	combat.force_state(
+		PlayerState.IDLE
+	)
+
 
 func _on_damage_resolved(
 	info: DamageInfo,
@@ -91,50 +138,58 @@ func _on_damage_resolved(
 	if combat.is_berserking():
 		return
 
-	knockback_velocity = info.direction * info.knockback
+	knockback_velocity = (
+		info.direction
+		* info.knockback
+	)
 
 	if info.causes_knockdown:
 		state_timer = maxf(
 			stats.knockdown_time,
 			info.stun_time
 		)
-		combat.force_state(PlayerState.KNOCKED_DOWN)
+
+		combat.force_state(
+			PlayerState.KNOCKED_DOWN
+		)
+
 	else:
 		state_timer = maxf(
 			stats.hurt_time,
 			info.stun_time
 		)
-		combat.force_state(PlayerState.HURT)
 
-func _on_player_depleted(info: DamageInfo) -> void:
-	state_timer = stats.death_respawn_time
+		combat.force_state(
+			PlayerState.HURT
+		)
+
+
+func _on_player_depleted(
+	info: DamageInfo
+) -> void:
+	state_timer = 0.0
+
 	knockback_velocity = (
-		info.direction * maxf(info.knockback, 160.0)
+		info.direction
+		* maxf(
+			info.knockback,
+			160.0
+		)
 	)
 
-	combat.force_state(PlayerState.DEAD)
+	combat.force_state(
+		PlayerState.DEAD
+	)
+
 	defense.set_hurtbox_active(false)
 
 	body.collision_layer = 0
 	body.collision_mask = 0
 
+
 func _recover() -> void:
 	knockback_velocity = Vector2.ZERO
-	combat.force_state(PlayerState.IDLE)
 
-func _respawn() -> void:
-	body.global_position = spawn_position
-	body.velocity = Vector2.ZERO
-
-	body.collision_layer = 1
-	body.collision_mask = 2
-
-	defense.reset_health()
-	defense.start_invulnerability(
-		stats.respawn_invulnerability_time
+	combat.force_state(
+		PlayerState.IDLE
 	)
-	defense.set_hurtbox_active(true)
-
-	knockback_velocity = Vector2.ZERO
-	view.reset()
-	combat.force_state(PlayerState.IDLE)

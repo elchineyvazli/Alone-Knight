@@ -1,0 +1,82 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/settings_controls_controller.gd" id="1_controller"]
+
+[node name="Controls" type="Control"]
+layout_mode = 0
+offset_left = 502.0
+offset_top = 78.0
+offset_right = 912.0
+offset_bottom = 286.0
+mouse_filter = 2
+script = ExtResource("1_controller")
+
+[node name="Card" type="Control" parent="."]
+
+[node name="Header" type="Label" parent="Card"]
+offset_right = 390.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.72, 0.80, 0.84, 1)
+text = "CONTROLS"
+
+[node name="JoystickLabel" type="Label" parent="Card"]
+offset_top = 42.0
+offset_right = 116.0
+offset_bottom = 68.0
+text = "JOYSTICK"
+
+[node name="Joystick" type="HSlider" parent="Card"]
+offset_left = 122.0
+offset_top = 42.0
+offset_right = 328.0
+offset_bottom = 68.0
+min_value = 0.8
+max_value = 1.25
+step = 0.05
+value = 1.0
+
+[node name="JoystickValue" type="Label" parent="Card"]
+offset_left = 334.0
+offset_top = 42.0
+offset_right = 390.0
+offset_bottom = 68.0
+text = "100%"
+horizontal_alignment = 2
+
+[node name="OpacityLabel" type="Label" parent="Card"]
+offset_top = 86.0
+offset_right = 116.0
+offset_bottom = 112.0
+text = "OPACITY"
+
+[node name="ButtonOpacity" type="HSlider" parent="Card"]
+offset_left = 122.0
+offset_top = 86.0
+offset_right = 328.0
+offset_bottom = 112.0
+min_value = 0.45
+max_value = 1.0
+step = 0.05
+value = 0.9
+
+[node name="OpacityValue" type="Label" parent="Card"]
+offset_left = 334.0
+offset_top = 86.0
+offset_right = 390.0
+offset_bottom = 112.0
+text = "90%"
+horizontal_alignment = 2
+
+[node name="LeftHanded" type="CheckButton" parent="Card"]
+offset_top = 132.0
+offset_right = 190.0
+offset_bottom = 172.0
+text = "LEFT-HANDED"
+
+[node name="Vibration" type="CheckButton" parent="Card"]
+offset_left = 202.0
+offset_top = 132.0
+offset_right = 390.0
+offset_bottom = 172.0
+text = "VIBRATION"
+button_pressed = true

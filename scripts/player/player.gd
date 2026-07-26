@@ -1,16 +1,8 @@
 extends CharacterBody2D
 
-@onready var movement: PlayerMovement = (
-	$Movement as PlayerMovement
-)
-
-@onready var combat: PlayerCombat = (
-	$Combat as PlayerCombat
-)
-
-@onready var character_visual: Node2D = (
-	$CharacterVisual as Node2D
-)
+@onready var movement: PlayerMovement = $Movement as PlayerMovement
+@onready var combat: PlayerCombat = $Combat as PlayerCombat
+@onready var character_visual: Node2D = $CharacterVisual as Node2D
 
 var stats := PlayerStats.new()
 var facing := Vector2.RIGHT
@@ -20,56 +12,33 @@ var defense: PlayerDefense
 var reaction: PlayerReaction
 var battle_cries: BattleCryController
 var bleeding: PlayerBleeding
+var berserk_meter: BerserkMeter
+var pickup_receiver: PlayerPickupReceiver
+
 
 func _ready() -> void:
 	collision_layer = 1
 	collision_mask = 2
 
-	PlayerBodySetup.apply(
+	EquipmentStatApplier.apply(stats)
+	PlayerBodySetup.apply(self, character_visual, stats)
+
+	var runtime: Dictionary = PlayerRuntimeBuilder.build(
 		self,
-		character_visual,
-		stats
-	)
-
-	movement.configure(stats)
-	combat.configure(stats)
-
-	attack_system = PlayerAttack.new()
-	attack_system.name = "AttackSystem"
-	add_child(attack_system)
-
-	defense = PlayerDefense.new()
-	defense.name = "Defense"
-	add_child(defense)
-
-	defense.configure(
-		self,
+		movement,
 		combat,
 		stats,
 		character_visual
 	)
 
-	reaction = PlayerReaction.new()
-	reaction.name = "Reaction"
-	add_child(reaction)
+	berserk_meter = runtime["berserk_meter"] as BerserkMeter
+	attack_system = runtime["attack_system"] as PlayerAttack
+	defense = runtime["defense"] as PlayerDefense
+	reaction = runtime["reaction"] as PlayerReaction
+	battle_cries = runtime["battle_cries"] as BattleCryController
+	bleeding = runtime["bleeding"] as PlayerBleeding
+	pickup_receiver = runtime["pickup_receiver"] as PlayerPickupReceiver
 
-	reaction.configure(
-		self,
-		combat,
-		defense,
-		stats,
-		character_visual
-	)
-
-	battle_cries = BattleCryController.new()
-	battle_cries.name = "BattleCries"
-	add_child(battle_cries)
-	battle_cries.configure(self)
-
-	bleeding = PlayerBleeding.new()
-	bleeding.name = "Bleeding"
-	add_child(bleeding)
-	bleeding.configure(self, defense)
 
 func _physics_process(delta: float) -> void:
 	var direction: Vector2 = _movement_input()
@@ -81,30 +50,35 @@ func _physics_process(delta: float) -> void:
 	combat.read_input(self, facing, moving)
 	combat.tick(delta)
 	reaction.tick(delta)
+	_apply_motion(direction, delta)
+	attack_system.update(self, combat, facing, stats)
+	_update_visual(delta)
+	defense.tick(delta)
 
+
+func _apply_motion(
+	direction: Vector2,
+	delta: float
+) -> void:
 	if reaction.owns_motion():
 		reaction.apply_motion(delta)
 		movement.clamp_to_arena(self)
+		return
 
-	elif combat.owns_motion():
+	if combat.owns_motion():
 		combat.apply_special_motion(self, delta)
 		movement.clamp_to_arena(self)
+		return
 
-	else:
-		movement.move_character(
-			self,
-			direction,
-			combat.speed_multiplier(),
-			delta
-		)
-
-	attack_system.update(
+	movement.move_character(
 		self,
-		combat,
-		facing,
-		stats
+		direction,
+		combat.speed_multiplier(),
+		delta
 	)
 
+
+func _update_visual(delta: float) -> void:
 	character_visual.update_visual(
 		velocity.length(),
 		movement.move_speed,
@@ -113,25 +87,61 @@ func _physics_process(delta: float) -> void:
 		combat.is_guarding(),
 		delta
 	)
-
 	character_visual.rotation = (
-		facing.angle()
-		+ reaction.rotation_offset()
+		facing.angle() + reaction.rotation_offset()
 	)
-
 	character_visual.scale = reaction.visual_scale()
 	character_visual.modulate = reaction.visual_tint()
 
-	defense.tick(delta)
 
 func receive_damage(info: DamageInfo) -> bool:
 	return defense.receive_damage(info, facing)
 
+
 func current_health() -> float:
 	return defense.current_health()
 
+
 func maximum_health() -> float:
 	return defense.maximum_health()
+
+
+func revive_for_new_run() -> void:
+	facing = Vector2.RIGHT
+	reaction.revive()
+
+
+func add_berserk_energy(amount: float) -> void:
+	if berserk_meter != null:
+		berserk_meter.add_energy(amount)
+
+
+func berserk_ready() -> bool:
+	return berserk_meter != null and berserk_meter.is_ready()
+
+
+func berserk_ratio() -> float:
+	if berserk_meter == null:
+		return 0.0
+	return berserk_meter.ratio()
+
+
+func berserk_value() -> float:
+	if berserk_meter == null:
+		return 0.0
+	return berserk_meter.current
+
+
+func berserk_maximum() -> float:
+	if berserk_meter == null:
+		return stats.berserk_meter_maximum
+	return berserk_meter.maximum
+
+
+func _on_player_depleted(_info) -> void:
+	if stats.berserk_reset_on_death and berserk_meter != null:
+		berserk_meter.reset()
+
 
 func _movement_input() -> Vector2:
 	var keyboard: Vector2 = Input.get_vector(
@@ -141,10 +151,7 @@ func _movement_input() -> Vector2:
 		"move_down"
 	)
 
-	if (
-		GameInput.move_vector.length_squared()
-		> keyboard.length_squared()
-	):
+	if GameInput.move_vector.length_squared() > keyboard.length_squared():
 		return GameInput.move_vector
 
 	return keyboard

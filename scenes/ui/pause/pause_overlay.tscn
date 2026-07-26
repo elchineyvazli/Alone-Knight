@@ -1,0 +1,52 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pause/pause_overlay.gd" id="1_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause/pause_menu_panel.tscn" id="2_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause/pause_settings_panel.tscn" id="3_settings"]
+
+[node name="PauseOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+process_mode = 3
+script = ExtResource("1_pause")
+
+[node name="OpenButton" type="Button" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -78.0
+offset_top = 126.0
+offset_right = -24.0
+offset_bottom = 180.0
+theme_override_font_sizes/font_size = 20
+text = "Ⅱ"
+
+[node name="Overlay" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+process_mode = 3
+
+[node name="Dim" type="ColorRect" parent="Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.012, 0.018, 0.024, 0.90)
+mouse_filter = 0
+
+[node name="MenuPanel" parent="Overlay" instance=ExtResource("2_menu")]
+
+[node name="SettingsPanel" parent="Overlay" instance=ExtResource("3_settings")]
+visible = false

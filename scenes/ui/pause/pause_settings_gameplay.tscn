@@ -1,0 +1,59 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/settings_gameplay_controller.gd" id="1_controller"]
+
+[node name="Gameplay" type="Control"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 274.0
+offset_right = 438.0
+offset_bottom = 456.0
+mouse_filter = 2
+script = ExtResource("1_controller")
+
+[node name="Card" type="Control" parent="."]
+
+[node name="Header" type="Label" parent="Card"]
+offset_right = 390.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.72, 0.80, 0.84, 1)
+text = "GAMEPLAY"
+
+[node name="Blood" type="CheckButton" parent="Card"]
+offset_top = 42.0
+offset_right = 188.0
+offset_bottom = 82.0
+text = "BLOOD"
+button_pressed = true
+
+[node name="BattleCries" type="CheckButton" parent="Card"]
+offset_left = 202.0
+offset_top = 42.0
+offset_right = 390.0
+offset_bottom = 82.0
+text = "BATTLE CRIES"
+button_pressed = true
+
+[node name="HealthBars" type="CheckButton" parent="Card"]
+offset_top = 96.0
+offset_right = 188.0
+offset_bottom = 136.0
+text = "HEALTH BARS"
+button_pressed = true
+
+[node name="CameraShake" type="CheckButton" parent="Card"]
+offset_left = 202.0
+offset_top = 96.0
+offset_right = 390.0
+offset_bottom = 136.0
+text = "CAMERA SHAKE"
+button_pressed = true
+
+[node name="Hint" type="Label" parent="Card"]
+offset_top = 146.0
+offset_right = 390.0
+offset_bottom = 176.0
+theme_override_colors/font_color = Color(0.52, 0.59, 0.62, 1)
+theme_override_font_sizes/font_size = 11
+text = "BLOOD AND CRIES APPLY AFTER RESTART."
+horizontal_alignment = 1

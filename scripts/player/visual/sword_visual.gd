@@ -1,14 +1,20 @@
 extends Node2D
 
+
 func _draw() -> void:
+	var profile: Dictionary = EquipmentAppearance.weapon_profile(
+		EquipmentAppearance.current_loadout()
+	)
+	var length: float = float(profile["length"])
+	var width: float = float(profile["width"])
+
 	draw_line(
 		Vector2(-8.0, 0.0),
 		Vector2(10.0, 0.0),
-		Color("57391f"),
+		profile["grip"],
 		8.0,
 		true
 	)
-
 	draw_line(
 		Vector2(4.0, -10.0),
 		Vector2(4.0, 10.0),
@@ -16,35 +22,31 @@ func _draw() -> void:
 		5.0,
 		true
 	)
-
 	draw_line(
 		Vector2(10.0, 0.0),
-		Vector2(61.0, 0.0),
-		Color("dce7eb"),
-		9.0,
+		Vector2(10.0 + length, 0.0),
+		profile["blade"],
+		width,
 		true
 	)
-
 	draw_line(
 		Vector2(12.0, -2.5),
-		Vector2(57.0, -2.5),
-		Color(1.0, 1.0, 1.0, 0.78),
+		Vector2(7.0 + length, -2.5),
+		profile["edge"],
 		2.8,
 		true
 	)
-
 	draw_line(
-		Vector2(59.0, -3.5),
-		Vector2(66.0, 0.0),
-		Color("eef6f8"),
+		Vector2(7.0 + length, -3.5),
+		Vector2(15.0 + length, 0.0),
+		profile["edge"],
 		5.0,
 		true
 	)
-
 	draw_line(
-		Vector2(59.0, 3.5),
-		Vector2(66.0, 0.0),
-		Color("c9d5da"),
+		Vector2(7.0 + length, 3.5),
+		Vector2(15.0 + length, 0.0),
+		profile["blade"],
 		5.0,
 		true
 	)

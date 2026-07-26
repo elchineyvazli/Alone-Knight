@@ -1,0 +1,50 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/settings_performance_controller.gd" id="1_controller"]
+
+[node name="Performance" type="Control"]
+layout_mode = 0
+offset_left = 502.0
+offset_top = 314.0
+offset_right = 912.0
+offset_bottom = 500.0
+mouse_filter = 2
+script = ExtResource("1_controller")
+
+[node name="Card" type="Control" parent="."]
+
+[node name="Header" type="Label" parent="Card"]
+offset_right = 390.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.72, 0.80, 0.84, 1)
+text = "PERFORMANCE"
+
+[node name="FrameLabel" type="Label" parent="Card"]
+offset_top = 42.0
+offset_right = 126.0
+offset_bottom = 72.0
+text = "FRAME RATE"
+
+[node name="FrameRate" type="OptionButton" parent="Card"]
+offset_left = 138.0
+offset_top = 36.0
+offset_right = 390.0
+offset_bottom = 78.0
+
+[node name="QualityLabel" type="Label" parent="Card"]
+offset_top = 90.0
+offset_right = 126.0
+offset_bottom = 120.0
+text = "QUALITY"
+
+[node name="Quality" type="OptionButton" parent="Card"]
+offset_left = 138.0
+offset_top = 84.0
+offset_right = 390.0
+offset_bottom = 126.0
+
+[node name="BatterySaver" type="CheckButton" parent="Card"]
+offset_top = 140.0
+offset_right = 390.0
+offset_bottom = 180.0
+text = "BATTERY SAVER"

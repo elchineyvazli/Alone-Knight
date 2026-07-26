@@ -5,12 +5,17 @@ var machine := PlayerStateMachine.new()
 var stats := PlayerStats.new()
 var locked_direction := Vector2.RIGHT
 var berserk_motion := BerserkMotion.new()
+var berserk_meter: BerserkMeter
 
 var guard_selector := GuardActionSelector.new()
 var guard_choice: int = -1
 
-func configure(shared_stats: PlayerStats) -> void:
+func configure(
+	shared_stats: PlayerStats,
+	shared_meter: BerserkMeter
+) -> void:
 	stats = shared_stats
+	berserk_meter = shared_meter
 
 func read_input(
 	body: CharacterBody2D,
@@ -26,14 +31,23 @@ func read_input(
 		return
 
 	if Input.is_action_just_pressed("berserk"):
-		locked_direction = facing.normalized()
-		berserk_motion.begin(
-			body,
-			locked_direction,
-			stats
-		)
-		machine.restart(PlayerState.BERSERK_WINDUP)
-		return
+		if (
+			berserk_meter != null
+			and berserk_meter.try_consume()
+		):
+			locked_direction = facing.normalized()
+	
+			berserk_motion.begin(
+				body,
+				locked_direction,
+				stats
+			)
+	
+			machine.restart(
+				PlayerState.BERSERK_WINDUP
+			)
+	
+			return
 
 	if Input.is_action_just_pressed("attack"):
 		machine.restart(PlayerState.ATTACK)

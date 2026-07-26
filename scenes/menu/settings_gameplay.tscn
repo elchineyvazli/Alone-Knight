@@ -1,0 +1,74 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/settings_gameplay_controller.gd" id="1_controller"]
+
+[node name="Gameplay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_controller")
+
+[node name="Card" type="ColorRect" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -620.0
+offset_top = 150.0
+offset_right = -44.0
+offset_bottom = 386.0
+color = Color(0.045, 0.06, 0.07, 0.94)
+mouse_filter = 1
+
+[node name="Header" type="Label" parent="Card"]
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 552.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.73, 0.8, 0.84, 1)
+theme_override_font_sizes/font_size = 17
+text = "GAMEPLAY"
+
+[node name="Blood" type="CheckButton" parent="Card"]
+offset_left = 24.0
+offset_top = 62.0
+offset_right = 270.0
+offset_bottom = 104.0
+text = "BLOOD EFFECTS"
+button_pressed = true
+
+[node name="BattleCries" type="CheckButton" parent="Card"]
+offset_left = 298.0
+offset_top = 62.0
+offset_right = 552.0
+offset_bottom = 104.0
+text = "BATTLE CRIES"
+button_pressed = true
+
+[node name="HealthBars" type="CheckButton" parent="Card"]
+offset_left = 24.0
+offset_top = 126.0
+offset_right = 270.0
+offset_bottom = 168.0
+text = "ENEMY HEALTH BARS"
+button_pressed = true
+
+[node name="CameraShake" type="CheckButton" parent="Card"]
+offset_left = 298.0
+offset_top = 126.0
+offset_right = 552.0
+offset_bottom = 168.0
+text = "CAMERA SHAKE"
+button_pressed = true
+
+[node name="Hint" type="Label" parent="Card"]
+offset_left = 24.0
+offset_top = 188.0
+offset_right = 552.0
+offset_bottom = 218.0
+theme_override_colors/font_color = Color(0.52, 0.59, 0.62, 1)
+theme_override_font_sizes/font_size = 12
+text = "BLOOD AND BATTLE CRY CHANGES APPLY TO THE NEXT ARENA RUN."
+horizontal_alignment = 1

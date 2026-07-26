@@ -1,9 +1,13 @@
-[gd_scene format=3 uid="uid://ccar0c6jndea0"]
+[gd_scene load_steps=6 format=3 uid="uid://ccar0c6jndea0"]
 
 [ext_resource type="Script" uid="uid://chdo82gmrf4n6" path="res://scripts/main/main.gd" id="1_main"]
 [ext_resource type="Script" uid="uid://cifh3tmg88dde" path="res://scripts/main/arena.gd" id="2_arena"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/mobile_controls.tscn" id="4_ui"]
+[ext_resource type="Script" path="res://scripts/run/safe_zone.gd" id="5_safe_zone"]
+
+[sub_resource type="CircleShape2D" id="CircleShape_safe_zone"]
+radius = 170.0
 
 [node name="Main" type="Node2D" unique_id=602478884]
 script = ExtResource("1_main")
@@ -12,5 +16,15 @@ script = ExtResource("1_main")
 script = ExtResource("2_arena")
 
 [node name="Player" parent="." unique_id=1026683759 instance=ExtResource("3_player")]
+
+[node name="SafeZone" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+monitoring = true
+monitorable = false
+script = ExtResource("5_safe_zone")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SafeZone"]
+shape = SubResource("CircleShape_safe_zone")
 
 [node name="MobileControls" parent="." unique_id=1703333289 instance=ExtResource("4_ui")]

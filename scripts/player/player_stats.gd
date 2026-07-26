@@ -2,6 +2,8 @@ class_name PlayerStats
 extends RefCounted
 
 var maximum_health: float = 100.0
+var berserk_meter_maximum: float = 100.0
+var berserk_reset_on_death: bool = true
 var enemy_damage_multiplier: float = 0.35
 
 var visual_scale: float = 1.35

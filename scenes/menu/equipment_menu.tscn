@@ -1,0 +1,199 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/equipment_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://scripts/menu/equipment_item_list.gd" id="2_list"]
+[ext_resource type="Script" path="res://scripts/menu/equipment_preview.gd" id="3_preview"]
+
+[node name="EquipmentMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.025, 0.034, 0.043, 1)
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="."]
+offset_left = 42.0
+offset_top = 26.0
+offset_right = 500.0
+offset_bottom = 72.0
+theme_override_colors/font_color = Color(0.94, 0.79, 0.48, 1)
+theme_override_font_sizes/font_size = 31
+text = "EQUIPMENT & INVENTORY"
+
+[node name="Back" type="Button" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -164.0
+offset_top = 28.0
+offset_right = -38.0
+offset_bottom = 72.0
+theme_override_font_sizes/font_size = 16
+text = "BACK"
+
+[node name="SlotBar" type="HBoxContainer" parent="."]
+offset_left = 42.0
+offset_top = 92.0
+offset_right = 1238.0
+offset_bottom = 144.0
+theme_override_constants/separation = 12
+
+[node name="Weapon" type="Button" parent="SlotBar"]
+custom_minimum_size = Vector2(225, 48)
+layout_mode = 2
+text = "WEAPON"
+
+[node name="Shield" type="Button" parent="SlotBar"]
+custom_minimum_size = Vector2(225, 48)
+layout_mode = 2
+text = "SHIELD"
+
+[node name="Armor" type="Button" parent="SlotBar"]
+custom_minimum_size = Vector2(225, 48)
+layout_mode = 2
+text = "ARMOR"
+
+[node name="Helmet" type="Button" parent="SlotBar"]
+custom_minimum_size = Vector2(225, 48)
+layout_mode = 2
+text = "HELMET"
+
+[node name="Cape" type="Button" parent="SlotBar"]
+custom_minimum_size = Vector2(225, 48)
+layout_mode = 2
+text = "CAPE"
+
+[node name="InventoryPanel" type="ColorRect" parent="."]
+offset_left = 42.0
+offset_top = 166.0
+offset_right = 414.0
+offset_bottom = 678.0
+color = Color(0.055, 0.07, 0.082, 0.96)
+
+[node name="Header" type="Label" parent="InventoryPanel"]
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 352.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.72, 0.8, 0.84, 1)
+theme_override_font_sizes/font_size = 17
+text = "AVAILABLE ITEMS"
+
+[node name="Scroll" type="ScrollContainer" parent="InventoryPanel"]
+offset_left = 18.0
+offset_top = 58.0
+offset_right = 354.0
+offset_bottom = 492.0
+horizontal_scroll_mode = 0
+
+[node name="Items" type="VBoxContainer" parent="InventoryPanel/Scroll"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+script = ExtResource("2_list")
+
+[node name="PreviewPanel" type="ColorRect" parent="."]
+offset_left = 434.0
+offset_top = 166.0
+offset_right = 872.0
+offset_bottom = 678.0
+color = Color(0.04, 0.055, 0.066, 0.94)
+mouse_filter = 2
+
+[node name="Header" type="Label" parent="PreviewPanel"]
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 418.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.72, 0.8, 0.84, 1)
+theme_override_font_sizes/font_size = 17
+text = "LIVE PREVIEW"
+horizontal_alignment = 1
+
+[node name="Preview" type="Node2D" parent="PreviewPanel"]
+position = Vector2(220, 290)
+scale = Vector2(2.65, 2.65)
+script = ExtResource("3_preview")
+
+[node name="Hint" type="Label" parent="PreviewPanel"]
+offset_left = 24.0
+offset_top = 456.0
+offset_right = 414.0
+offset_bottom = 490.0
+theme_override_colors/font_color = Color(0.55, 0.63, 0.67, 1)
+theme_override_font_sizes/font_size = 13
+text = "LOCKED ITEMS CAN BE PREVIEWED"
+horizontal_alignment = 1
+
+[node name="DetailsPanel" type="ColorRect" parent="."]
+offset_left = 892.0
+offset_top = 166.0
+offset_right = 1238.0
+offset_bottom = 678.0
+color = Color(0.055, 0.07, 0.082, 0.96)
+
+[node name="ItemName" type="Label" parent="DetailsPanel"]
+offset_left = 22.0
+offset_top = 22.0
+offset_right = 324.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0.95, 0.79, 0.44, 1)
+theme_override_font_sizes/font_size = 25
+text = "Knight Sword"
+autowrap_mode = 2
+
+[node name="State" type="Label" parent="DetailsPanel"]
+offset_left = 22.0
+offset_top = 76.0
+offset_right = 324.0
+offset_bottom = 106.0
+theme_override_colors/font_color = Color(0.66, 0.8, 0.68, 1)
+theme_override_font_sizes/font_size = 14
+text = "CURRENTLY EQUIPPED"
+
+[node name="Description" type="Label" parent="DetailsPanel"]
+offset_left = 22.0
+offset_top = 126.0
+offset_right = 324.0
+offset_bottom = 212.0
+theme_override_colors/font_color = Color(0.82, 0.87, 0.89, 1)
+theme_override_font_sizes/font_size = 16
+text = "Balanced blade. No penalties."
+autowrap_mode = 2
+
+[node name="Equip" type="Button" parent="DetailsPanel"]
+offset_left = 22.0
+offset_top = 232.0
+offset_right = 324.0
+offset_bottom = 292.0
+theme_override_font_sizes/font_size = 19
+text = "EQUIPPED"
+
+[node name="LoadoutHeader" type="Label" parent="DetailsPanel"]
+offset_left = 22.0
+offset_top = 326.0
+offset_right = 324.0
+offset_bottom = 354.0
+theme_override_colors/font_color = Color(0.62, 0.7, 0.74, 1)
+theme_override_font_sizes/font_size = 14
+text = "CURRENT LOADOUT"
+
+[node name="EquippedSummary" type="Label" parent="DetailsPanel"]
+offset_left = 22.0
+offset_top = 364.0
+offset_right = 324.0
+offset_bottom = 486.0
+theme_override_colors/font_color = Color(0.84, 0.88, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "WEAPON: Knight Sword\nSHIELD: Round Shield\nARMOR: Scout Armor\nHELMET: Open Helm\nCAPE: No Cape"

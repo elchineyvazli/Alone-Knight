@@ -1,0 +1,144 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/main_menu_panel_skin.gd" id="1_panel"]
+[ext_resource type="Script" path="res://scripts/menu/components/menu_action_button.gd" id="2_button"]
+
+[node name="Navigation" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="."]
+offset_left = 34.0
+offset_top = 32.0
+offset_right = 374.0
+offset_bottom = 688.0
+mouse_filter = 1
+script = ExtResource("1_panel")
+accent = true
+strong = true
+
+[node name="Accent" type="ColorRect" parent="."]
+offset_left = 34.0
+offset_top = 32.0
+offset_right = 39.0
+offset_bottom = 688.0
+color = Color(0.91, 0.59, 0.20, 0.94)
+mouse_filter = 2
+
+[node name="Series" type="Label" parent="."]
+offset_left = 61.0
+offset_top = 59.0
+offset_right = 344.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.52, 0.60, 0.63, 1)
+theme_override_font_sizes/font_size = 11
+text = "WAR RECORD / 01"
+
+[node name="Title" type="Label" parent="."]
+offset_left = 58.0
+offset_top = 84.0
+offset_right = 344.0
+offset_bottom = 166.0
+theme_override_colors/font_color = Color(0.97, 0.84, 0.56, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.86)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 41
+text = "ALONE\nKNIGHT"
+
+[node name="Subtitle" type="Label" parent="."]
+offset_left = 60.0
+offset_top = 174.0
+offset_right = 342.0
+offset_bottom = 215.0
+theme_override_colors/font_color = Color(0.66, 0.71, 0.73, 1)
+theme_override_font_sizes/font_size = 12
+text = "THE ARENA REMEMBERS\nEVERY FALL"
+
+[node name="Play" type="Button" parent="."]
+offset_left = 57.0
+offset_top = 246.0
+offset_right = 350.0
+offset_bottom = 321.0
+theme_override_font_sizes/font_size = 20
+text = "01   ENTER THE ARENA"
+script = ExtResource("2_button")
+primary = true
+
+[node name="Divider" type="ColorRect" parent="."]
+offset_left = 60.0
+offset_top = 341.0
+offset_right = 342.0
+offset_bottom = 342.0
+color = Color(0.44, 0.49, 0.51, 0.31)
+mouse_filter = 2
+
+[node name="Equipment" type="Button" parent="."]
+offset_left = 57.0
+offset_top = 365.0
+offset_right = 350.0
+offset_bottom = 418.0
+theme_override_font_sizes/font_size = 15
+text = "02   ARMORY"
+script = ExtResource("2_button")
+
+[node name="Profile" type="Button" parent="."]
+offset_left = 57.0
+offset_top = 430.0
+offset_right = 350.0
+offset_bottom = 483.0
+theme_override_font_sizes/font_size = 15
+text = "03   WARRIOR PROFILE"
+script = ExtResource("2_button")
+
+[node name="Settings" type="Button" parent="."]
+offset_left = 57.0
+offset_top = 495.0
+offset_right = 350.0
+offset_bottom = 548.0
+theme_override_font_sizes/font_size = 15
+text = "04   SETTINGS"
+script = ExtResource("2_button")
+
+[node name="AccountCaption" type="Label" parent="."]
+offset_left = 60.0
+offset_top = 570.0
+offset_right = 180.0
+offset_bottom = 589.0
+theme_override_colors/font_color = Color(0.46, 0.53, 0.56, 1)
+theme_override_font_sizes/font_size = 10
+text = "ACCOUNT LINK"
+
+[node name="Account" type="Label" parent="."]
+offset_left = 60.0
+offset_top = 593.0
+offset_right = 211.0
+offset_bottom = 635.0
+theme_override_colors/font_color = Color(0.70, 0.77, 0.80, 1)
+theme_override_font_sizes/font_size = 11
+text = "GUEST ACCOUNT\nLOCAL SAVE ACTIVE"
+
+[node name="GoogleSignIn" type="Button" parent="."]
+offset_left = 219.0
+offset_top = 585.0
+offset_right = 350.0
+offset_bottom = 638.0
+theme_override_font_sizes/font_size = 10
+text = "LINK\nGOOGLE"
+script = ExtResource("2_button")
+
+[node name="Notice" type="Label" parent="."]
+offset_left = 58.0
+offset_top = 650.0
+offset_right = 350.0
+offset_bottom = 678.0
+theme_override_colors/font_color = Color(0.79, 0.62, 0.33, 1)
+theme_override_font_sizes/font_size = 10
+text = "YOUR PROGRESS IS SAFE ON THIS DEVICE"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

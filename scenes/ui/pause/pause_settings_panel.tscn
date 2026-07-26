@@ -1,0 +1,72 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pause/pause_settings_panel.gd" id="1_settings"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause/pause_settings_audio.tscn" id="2_audio"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause/pause_settings_gameplay.tscn" id="3_gameplay"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause/pause_settings_controls.tscn" id="4_controls"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause/pause_settings_performance.tscn" id="5_performance"]
+
+[node name="SettingsPanel" type="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_settings")
+
+[node name="Card" type="ColorRect" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -470.0
+offset_top = -300.0
+offset_right = 470.0
+offset_bottom = 300.0
+color = Color(0.055, 0.07, 0.082, 0.99)
+mouse_filter = 1
+
+[node name="Title" type="Label" parent="Card"]
+offset_left = 32.0
+offset_top = 22.0
+offset_right = 908.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(0.94, 0.79, 0.48, 1)
+theme_override_font_sizes/font_size = 27
+text = "SETTINGS"
+horizontal_alignment = 1
+
+[node name="Back" type="Button" parent="Card"]
+offset_left = 28.0
+offset_top = 20.0
+offset_right = 142.0
+offset_bottom = 64.0
+text = "BACK"
+
+[node name="Reset" type="Button" parent="Card"]
+offset_left = 798.0
+offset_top = 20.0
+offset_right = 912.0
+offset_bottom = 64.0
+text = "RESET"
+
+[node name="Audio" parent="Card" instance=ExtResource("2_audio")]
+
+[node name="Gameplay" parent="Card" instance=ExtResource("3_gameplay")]
+
+[node name="Controls" parent="Card" instance=ExtResource("4_controls")]
+
+[node name="Performance" parent="Card" instance=ExtResource("5_performance")]
+
+[node name="Note" type="Label" parent="Card"]
+offset_left = 34.0
+offset_top = 532.0
+offset_right = 906.0
+offset_bottom = 568.0
+theme_override_colors/font_color = Color(0.52, 0.59, 0.62, 1)
+theme_override_font_sizes/font_size = 12
+text = "CHANGES ARE SAVED AUTOMATICALLY."
+horizontal_alignment = 1
+vertical_alignment = 1

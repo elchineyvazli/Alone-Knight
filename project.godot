@@ -11,12 +11,21 @@ config_version=5
 [application]
 
 config/name="Alone Knight"
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/intro/studio_intro.tscn"
 config/features=PackedStringArray("4.7")
+config/icon="uid://bc75rl6bry0t3"
+
+[audio]
+
+default_bus_layout="res://default_bus_layout.tres"
 
 [autoload]
 
 GameInput="*res://scripts/input/game_input.gd"
+GameSave="*res://scripts/save/game_save.gd"
+GameSettings="*res://scripts/settings/game_settings.gd"
+AudioService="*res://scripts/audio/audio_service.gd"
+ScreenTransition="*res://scripts/ui/transition/screen_transition.gd"
 
 [display]
 
@@ -31,4 +40,4 @@ window/stretch/mode="canvas_items"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
-environment/defaults/default_clear_color=Color(0.035, 0.045, 0.055, 1)
+environment/defaults/default_clear_color=Color(0.012, 0.016, 0.021, 1)

@@ -1,0 +1,160 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/main_menu_panel_skin.gd" id="1_panel"]
+
+[node name="Stats" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -330.0
+offset_top = 34.0
+offset_right = -28.0
+offset_bottom = 360.0
+mouse_filter = 1
+script = ExtResource("1_panel")
+strong = true
+
+[node name="Seal" type="Label" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -305.0
+offset_top = 52.0
+offset_right = -254.0
+offset_bottom = 99.0
+theme_override_colors/font_color = Color(0.94, 0.70, 0.29, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "AK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Header" type="Label" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -245.0
+offset_top = 56.0
+offset_right = -52.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(0.55, 0.63, 0.66, 1)
+theme_override_font_sizes/font_size = 11
+text = "WARRIOR DOSSIER"
+
+[node name="RankCaption" type="Label" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -245.0
+offset_top = 82.0
+offset_right = -137.0
+offset_bottom = 101.0
+theme_override_colors/font_color = Color(0.44, 0.51, 0.54, 1)
+theme_override_font_sizes/font_size = 10
+text = "ACTIVE TITLE"
+
+[node name="Rank" type="Label" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -305.0
+offset_top = 112.0
+offset_right = -52.0
+offset_bottom = 142.0
+theme_override_colors/font_color = Color(0.96, 0.73, 0.32, 1)
+theme_override_font_sizes/font_size = 18
+text = "UNTESTED"
+
+[node name="Level" type="Label" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -305.0
+offset_top = 158.0
+offset_right = -203.0
+offset_bottom = 188.0
+theme_override_colors/font_color = Color(0.92, 0.94, 0.95, 1)
+theme_override_font_sizes/font_size = 20
+text = "LEVEL 1"
+
+[node name="XPBar" type="ProgressBar" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -192.0
+offset_top = 163.0
+offset_right = -52.0
+offset_bottom = 187.0
+show_percentage = false
+
+[node name="XPText" type="Label" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -192.0
+offset_top = 163.0
+offset_right = -52.0
+offset_bottom = 187.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 10
+text = "0 / 80 XP"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Divider" type="ColorRect" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -305.0
+offset_top = 207.0
+offset_right = -52.0
+offset_bottom = 208.0
+color = Color(0.45, 0.50, 0.52, 0.28)
+mouse_filter = 2
+
+[node name="Lifetime" type="Label" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -305.0
+offset_top = 224.0
+offset_right = -52.0
+offset_bottom = 246.0
+theme_override_colors/font_color = Color(0.81, 0.85, 0.87, 1)
+theme_override_font_sizes/font_size = 12
+text = "LIFETIME KILLS                 0"
+
+[node name="BestRun" type="Label" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -305.0
+offset_top = 256.0
+offset_right = -52.0
+offset_bottom = 278.0
+theme_override_colors/font_color = Color(0.81, 0.85, 0.87, 1)
+theme_override_font_sizes/font_size = 12
+text = "BEST RUN                       0"
+
+[node name="BestTime" type="Label" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -305.0
+offset_top = 288.0
+offset_right = -52.0
+offset_bottom = 310.0
+theme_override_colors/font_color = Color(0.81, 0.85, 0.87, 1)
+theme_override_font_sizes/font_size = 12
+text = "LONGEST STAND              00:00"
+
+[node name="Captains" type="Label" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -305.0
+offset_top = 320.0
+offset_right = -52.0
+offset_bottom = 342.0
+theme_override_colors/font_color = Color(0.91, 0.68, 0.30, 1)
+theme_override_font_sizes/font_size = 12
+text = "CAPTAINS DEFEATED              0"

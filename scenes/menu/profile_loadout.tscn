@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[node name="Loadout" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="ColorRect" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -430.0
+offset_top = 218.0
+offset_right = -48.0
+offset_bottom = 664.0
+color = Color(0.045, 0.06, 0.07, 0.94)
+mouse_filter = 1
+
+[node name="Header" type="Label" parent="Card"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 358.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(0.73, 0.8, 0.84, 1)
+theme_override_font_sizes/font_size = 17
+text = "CURRENT LOADOUT"
+
+[node name="Weapon" type="Label" parent="Card"]
+offset_left = 24.0
+offset_top = 72.0
+offset_right = 358.0
+offset_bottom = 126.0
+theme_override_colors/font_color = Color(0.91, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 15
+text = "WEAPON\nKNIGHT SWORD"
+
+[node name="Shield" type="Label" parent="Card"]
+offset_left = 24.0
+offset_top = 140.0
+offset_right = 358.0
+offset_bottom = 194.0
+theme_override_colors/font_color = Color(0.91, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 15
+text = "SHIELD\nROUND SHIELD"
+
+[node name="Armor" type="Label" parent="Card"]
+offset_left = 24.0
+offset_top = 208.0
+offset_right = 358.0
+offset_bottom = 262.0
+theme_override_colors/font_color = Color(0.91, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 15
+text = "ARMOR\nSCOUT ARMOR"
+
+[node name="Helmet" type="Label" parent="Card"]
+offset_left = 24.0
+offset_top = 276.0
+offset_right = 358.0
+offset_bottom = 330.0
+theme_override_colors/font_color = Color(0.91, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 15
+text = "HELMET\nOPEN HELM"
+
+[node name="Cape" type="Label" parent="Card"]
+offset_left = 24.0
+offset_top = 344.0
+offset_right = 358.0
+offset_bottom = 398.0
+theme_override_colors/font_color = Color(0.91, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 15
+text = "CAPE\nNO CAPE"

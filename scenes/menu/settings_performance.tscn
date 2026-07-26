@@ -1,0 +1,76 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/settings_performance_controller.gd" id="1_controller"]
+
+[node name="Performance" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_controller")
+
+[node name="Card" type="ColorRect" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -620.0
+offset_top = 410.0
+offset_right = -44.0
+offset_bottom = 682.0
+color = Color(0.045, 0.06, 0.07, 0.94)
+mouse_filter = 1
+
+[node name="Header" type="Label" parent="Card"]
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 552.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.73, 0.8, 0.84, 1)
+theme_override_font_sizes/font_size = 17
+text = "PERFORMANCE"
+
+[node name="FrameLabel" type="Label" parent="Card"]
+offset_left = 24.0
+offset_top = 68.0
+offset_right = 190.0
+offset_bottom = 98.0
+text = "FRAME RATE"
+
+[node name="FrameRate" type="OptionButton" parent="Card"]
+offset_left = 214.0
+offset_top = 62.0
+offset_right = 542.0
+offset_bottom = 104.0
+
+[node name="QualityLabel" type="Label" parent="Card"]
+offset_left = 24.0
+offset_top = 128.0
+offset_right = 190.0
+offset_bottom = 158.0
+text = "EFFECTS QUALITY"
+
+[node name="Quality" type="OptionButton" parent="Card"]
+offset_left = 214.0
+offset_top = 122.0
+offset_right = 542.0
+offset_bottom = 164.0
+
+[node name="BatterySaver" type="CheckButton" parent="Card"]
+offset_left = 24.0
+offset_top = 190.0
+offset_right = 292.0
+offset_bottom = 234.0
+text = "BATTERY SAVER"
+
+[node name="BatteryHint" type="Label" parent="Card"]
+offset_left = 304.0
+offset_top = 190.0
+offset_right = 542.0
+offset_bottom = 234.0
+theme_override_colors/font_color = Color(0.54, 0.61, 0.64, 1)
+theme_override_font_sizes/font_size = 12
+text = "FORCES 30 FPS AND REDUCES EFFECT INTENSITY."
+vertical_alignment = 1
+autowrap_mode = 2

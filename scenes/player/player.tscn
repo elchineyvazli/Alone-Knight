@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/player/player_movement.gd" id="2_move"]
@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://scripts/player/visual/sword_visual.gd" id="11_sword"]
 [ext_resource type="Script" path="res://scripts/player/visual/shield_visual.gd" id="12_shield"]
 [ext_resource type="Script" path="res://scripts/player/visual/slash_visual.gd" id="13_slash"]
+[ext_resource type="Script" path="res://scripts/player/camera/player_camera.gd" id="14_camera"]
 
 [sub_resource type="CircleShape2D" id="CircleShape_player"]
 radius = 15.0
@@ -113,3 +114,4 @@ script = ExtResource("6_anim")
 enabled = true
 position_smoothing_enabled = true
 position_smoothing_speed = 9.0
+script = ExtResource("14_camera")

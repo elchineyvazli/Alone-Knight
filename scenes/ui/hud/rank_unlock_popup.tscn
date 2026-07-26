@@ -1,0 +1,56 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/rank_unlock_popup.gd" id="1_popup"]
+
+[node name="RankUnlockPopup" type="Control"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -290.0
+offset_top = 132.0
+offset_right = 290.0
+offset_bottom = 248.0
+mouse_filter = 2
+script = ExtResource("1_popup")
+
+[node name="Card" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.055, 0.07, 0.082, 0.98)
+mouse_filter = 2
+
+[node name="Header" type="Label" parent="Card"]
+offset_left = 24.0
+offset_top = 12.0
+offset_right = 556.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.69, 0.77, 0.81, 1)
+theme_override_font_sizes/font_size = 13
+text = "NEW RANK UNLOCKED"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Card"]
+offset_left = 24.0
+offset_top = 38.0
+offset_right = 556.0
+offset_bottom = 73.0
+theme_override_colors/font_color = Color(1, 0.78, 0.34, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 25
+text = "FIRST BLOOD"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="Card"]
+offset_left = 24.0
+offset_top = 77.0
+offset_right = 556.0
+offset_bottom = 106.0
+theme_override_colors/font_color = Color(0.86, 0.9, 0.92, 1)
+theme_override_font_sizes/font_size = 14
+text = "Your name enters the arena record."
+horizontal_alignment = 1

@@ -1,0 +1,38 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/settings_menu.gd" id="1_settings"]
+[ext_resource type="Script" path="res://scripts/menu/menu_page_background.gd" id="2_background"]
+[ext_resource type="PackedScene" path="res://scenes/menu/settings_header.tscn" id="3_header"]
+[ext_resource type="PackedScene" path="res://scenes/menu/settings_audio.tscn" id="4_audio"]
+[ext_resource type="PackedScene" path="res://scenes/menu/settings_gameplay.tscn" id="5_gameplay"]
+[ext_resource type="PackedScene" path="res://scenes/menu/settings_controls.tscn" id="6_controls"]
+[ext_resource type="PackedScene" path="res://scenes/menu/settings_performance.tscn" id="7_performance"]
+
+[node name="SettingsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_settings")
+
+[node name="Background" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_background")
+
+[node name="Header" parent="." instance=ExtResource("3_header")]
+
+[node name="Audio" parent="." instance=ExtResource("4_audio")]
+
+[node name="Gameplay" parent="." instance=ExtResource("5_gameplay")]
+
+[node name="Controls" parent="." instance=ExtResource("6_controls")]
+
+[node name="Performance" parent="." instance=ExtResource("7_performance")]
