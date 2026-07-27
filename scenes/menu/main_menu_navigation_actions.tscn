@@ -1,0 +1,66 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/components/menu_action_button.gd" id="1_button"]
+[ext_resource type="Script" path="res://scripts/menu/menu_play_signal.gd" id="2_signal"]
+
+[node name="Actions" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PlaySignal" type="Control" parent="."]
+offset_left = 57.0
+offset_top = 246.0
+offset_right = 350.0
+offset_bottom = 321.0
+mouse_filter = 2
+script = ExtResource("2_signal")
+
+[node name="Play" type="Button" parent="."]
+offset_left = 57.0
+offset_top = 246.0
+offset_right = 350.0
+offset_bottom = 321.0
+theme_override_font_sizes/font_size = 20
+text = "01   ENTER THE ARENA"
+script = ExtResource("1_button")
+primary = true
+
+[node name="Divider" type="ColorRect" parent="."]
+offset_left = 60.0
+offset_top = 341.0
+offset_right = 342.0
+offset_bottom = 342.0
+color = Color(0.44, 0.49, 0.51, 0.31)
+mouse_filter = 2
+
+[node name="Equipment" type="Button" parent="."]
+offset_left = 57.0
+offset_top = 365.0
+offset_right = 350.0
+offset_bottom = 418.0
+theme_override_font_sizes/font_size = 15
+text = "02   ARMORY"
+script = ExtResource("1_button")
+
+[node name="Profile" type="Button" parent="."]
+offset_left = 57.0
+offset_top = 430.0
+offset_right = 350.0
+offset_bottom = 483.0
+theme_override_font_sizes/font_size = 15
+text = "03   WARRIOR PROFILE"
+script = ExtResource("1_button")
+
+[node name="Settings" type="Button" parent="."]
+offset_left = 57.0
+offset_top = 495.0
+offset_right = 350.0
+offset_bottom = 548.0
+theme_override_font_sizes/font_size = 15
+text = "04   SETTINGS"
+script = ExtResource("1_button")

@@ -2,11 +2,14 @@ class_name MenuButtonStyler
 extends RefCounted
 
 
-static func apply(buttons: Array[Button]) -> void:
+static func apply(
+	buttons: Array[Button],
+	primary_index: int = 0
+) -> void:
 	for index: int in range(buttons.size()):
 		_style_button(
 			buttons[index],
-			index == 0
+			primary_index >= 0 and index == primary_index
 		)
 
 
@@ -15,10 +18,7 @@ static func _style_button(
 	primary: bool
 ) -> void:
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.add_theme_color_override(
-		"font_color",
-		UiPalette.TEXT
-	)
+	button.add_theme_color_override("font_color", UiPalette.TEXT)
 	button.add_theme_color_override(
 		"font_hover_color",
 		Color(1.0, 0.87, 0.60, 1.0)
@@ -31,23 +31,13 @@ static func _style_button(
 		"font_focus_color",
 		Color(1.0, 0.87, 0.60, 1.0)
 	)
-
 	for state: StringName in [
-		&"normal",
-		&"hover",
-		&"pressed",
-		&"focus",
-		&"disabled"
+		&"normal", &"hover", &"pressed",
+		&"focus", &"disabled"
 	]:
 		button.add_theme_stylebox_override(
 			String(state),
-			UiStyleFactory.button(
-				state,
-				primary
-			)
+			UiStyleFactory.button(state, primary)
 		)
+	UiButtonMotion.attach(button, primary)
 
-	UiButtonMotion.attach(
-		button,
-		primary
-	)

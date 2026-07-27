@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[node name="Shades" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftShade" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_right = 0.32
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.004, 0.007, 0.011, 0.88)
+mouse_filter = 2
+
+[node name="LeftShadeSoft" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_left = 0.32
+anchor_right = 0.45
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.004, 0.007, 0.011, 0.34)
+mouse_filter = 2
+
+[node name="RightShade" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_left = 0.77
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.004, 0.007, 0.011, 0.58)
+mouse_filter = 2
+
+[node name="TopShade" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 0.14
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.004, 0.007, 0.011, 0.36)
+mouse_filter = 2

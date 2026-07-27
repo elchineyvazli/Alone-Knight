@@ -1,0 +1,51 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/components/menu_action_button.gd" id="1_button"]
+
+[node name="AccountBlock" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AccountCaption" type="Label" parent="."]
+offset_left = 60.0
+offset_top = 570.0
+offset_right = 180.0
+offset_bottom = 589.0
+theme_override_colors/font_color = Color(0.46, 0.53, 0.56, 1)
+theme_override_font_sizes/font_size = 10
+text = "ACCOUNT LINK"
+
+[node name="Account" type="Label" parent="."]
+offset_left = 60.0
+offset_top = 593.0
+offset_right = 211.0
+offset_bottom = 635.0
+theme_override_colors/font_color = Color(0.70, 0.77, 0.80, 1)
+theme_override_font_sizes/font_size = 11
+text = "GUEST ACCOUNT\nLOCAL SAVE ACTIVE"
+
+[node name="GoogleSignIn" type="Button" parent="."]
+offset_left = 219.0
+offset_top = 585.0
+offset_right = 350.0
+offset_bottom = 638.0
+theme_override_font_sizes/font_size = 10
+text = "LINK\nGOOGLE"
+script = ExtResource("1_button")
+
+[node name="Notice" type="Label" parent="."]
+offset_left = 58.0
+offset_top = 650.0
+offset_right = 350.0
+offset_bottom = 678.0
+theme_override_colors/font_color = Color(0.79, 0.62, 0.33, 1)
+theme_override_font_sizes/font_size = 10
+text = "YOUR PROGRESS IS SAFE ON THIS DEVICE"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

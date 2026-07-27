@@ -1,24 +1,31 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3 uid="uid://co2helvneyvid"]
 
-[ext_resource type="Script" path="res://scripts/intro/studio_intro.gd" id="1_intro"]
-[ext_resource type="Shader" path="res://shaders/eetech_logo.gdshader" id="2_logo_shader"]
-[ext_resource type="Shader" path="res://shaders/intro_background.gdshader" id="3_background_shader"]
-[ext_resource type="Texture2D" path="res://assets/branding/eetech_wordmark.svg" id="4_wordmark"]
+[ext_resource type="Script" uid="uid://yspjxwnydo17" path="res://scripts/intro/studio_intro.gd" id="1_intro"]
+[ext_resource type="Shader" uid="uid://clvjhsvoqcmfd" path="res://shaders/eetech_logo.gdshader" id="2_logo_shader"]
+[ext_resource type="Shader" uid="uid://by8sg26uc35il" path="res://shaders/intro_background.gdshader" id="3_background_shader"]
+[ext_resource type="Texture2D" uid="uid://wpc2fry7ayls" path="res://assets/branding/eetech_wordmark.svg" id="4_wordmark"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_background"]
 shader = ExtResource("3_background_shader")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_logo"]
-shader = ExtResource("2_logo_shader")
+shader_parameter/grain_strength = 0.012
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_glow"]
 shader = ExtResource("2_logo_shader")
+shader_parameter/sweep = -0.3
+shader_parameter/intensity = 0.25
 shader_parameter/base_color = Color(0.24, 0.38, 0.46, 1)
 shader_parameter/upper_color = Color(0.47, 0.62, 0.68, 1)
 shader_parameter/shine_color = Color(0.82, 0.68, 0.36, 1)
-shader_parameter/intensity = 0.25
 
-[node name="StudioIntro" type="Control"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_logo"]
+shader = ExtResource("2_logo_shader")
+shader_parameter/sweep = -0.3
+shader_parameter/intensity = 0.0
+shader_parameter/base_color = Color(0.58, 0.66, 0.7, 1)
+shader_parameter/upper_color = Color(0.82, 0.86, 0.88, 1)
+shader_parameter/shine_color = Color(1, 0.84, 0.46, 1)
+
+[node name="StudioIntro" type="Control" unique_id=675515915]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,7 +34,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_intro")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=1193925447]
 material = SubResource("ShaderMaterial_background")
 layout_mode = 1
 anchors_preset = 15
@@ -37,7 +44,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="LogoGroup" type="Control" parent="."]
+[node name="LogoGroup" type="Control" parent="." unique_id=1328607539]
+anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -48,7 +56,7 @@ offset_right = 330.0
 offset_bottom = 92.0
 mouse_filter = 2
 
-[node name="Glow" type="TextureRect" parent="LogoGroup"]
+[node name="Glow" type="TextureRect" parent="LogoGroup" unique_id=1412766258]
 material = SubResource("ShaderMaterial_glow")
 layout_mode = 1
 anchors_preset = 15
@@ -60,12 +68,12 @@ offset_right = 9.0
 offset_bottom = 5.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("4_wordmark")
 expand_mode = 1
 stretch_mode = 5
-mouse_filter = 2
 
-[node name="Logo" type="TextureRect" parent="LogoGroup"]
+[node name="Logo" type="TextureRect" parent="LogoGroup" unique_id=2068737201]
 material = SubResource("ShaderMaterial_logo")
 layout_mode = 1
 anchors_preset = 15
@@ -73,12 +81,13 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("4_wordmark")
 expand_mode = 1
 stretch_mode = 5
-mouse_filter = 2
 
-[node name="SignalLine" type="ColorRect" parent="LogoGroup"]
+[node name="SignalLine" type="ColorRect" parent="LogoGroup" unique_id=1886649341]
+layout_mode = 0
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
@@ -87,5 +96,5 @@ offset_left = -214.0
 offset_top = -14.0
 offset_right = 214.0
 offset_bottom = -12.0
-color = Color(0.79, 0.66, 0.38, 0.70)
 mouse_filter = 2
+color = Color(0.79, 0.66, 0.38, 0.7)

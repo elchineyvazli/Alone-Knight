@@ -1,33 +1,33 @@
 class_name MenuCharacterTurnModel
 extends RefCounted
 
-const DRAG_SENSITIVITY: float = 0.0032
-const MAX_RELEASE_SPEED: float = 2.8
-const FRICTION: float = 5.4
-const SNAP_SPEED: float = 2.2
-const SNAP_STEPS: float = 3.0
+const DRAG_SENSITIVITY := 0.0038
+const MAX_RELEASE_SPEED := 3.2
+const FRICTION := 5.8
+const SNAP_SPEED := 2.6
+const LIMIT := 0.92
 
-var yaw: float = 0.0
-var velocity: float = 0.0
-var dragging: bool = false
+var yaw := 0.0
+var velocity := 0.0
+var dragging := false
+var target_yaw := 0.0
+var target_active := false
 
 
 func begin_drag() -> void:
 	dragging = true
 	velocity = 0.0
+	target_active = false
 
 
-func drag(
-	delta_x: float,
-	speed_x: float
-) -> void:
+func drag(delta_x: float, speed_x: float) -> void:
 	dragging = true
+	target_active = false
 	yaw = clampf(
 		yaw + delta_x * DRAG_SENSITIVITY,
-		-1.0,
-		1.0
+		-LIMIT,
+		LIMIT
 	)
-
 	velocity = clampf(
 		speed_x * DRAG_SENSITIVITY,
 		-MAX_RELEASE_SPEED,
@@ -35,41 +35,43 @@ func drag(
 	)
 
 
+func nudge(direction: float) -> void:
+	dragging = false
+	velocity = 0.0
+	target_active = false
+	yaw = clampf(
+		yaw + signf(direction) * 0.34,
+		-LIMIT,
+		LIMIT
+	)
+
+
+func reset_front() -> void:
+	dragging = false
+	velocity = 0.0
+	target_yaw = 0.0
+	target_active = true
+
+
 func end_drag() -> void:
 	dragging = false
 
 
 func tick(delta: float) -> bool:
-	var previous: float = yaw
-
+	var previous := yaw
 	if dragging:
 		return not is_equal_approx(previous, yaw)
-
+	if target_active:
+		yaw = move_toward(yaw, target_yaw, SNAP_SPEED * 1.35 * delta)
+		if is_equal_approx(yaw, target_yaw):
+			target_active = false
+		return not is_equal_approx(previous, yaw)
 	if absf(velocity) > 0.015:
-		yaw = clampf(
-			yaw + velocity * delta,
-			-1.0,
-			1.0
-		)
-
-		velocity = move_toward(
-			velocity,
-			0.0,
-			FRICTION * delta
-		)
-
-		if absf(yaw) >= 0.999:
+		yaw = clampf(yaw + velocity * delta, -LIMIT, LIMIT)
+		velocity = move_toward(velocity, 0.0, FRICTION * delta)
+		if absf(yaw) >= LIMIT:
 			velocity = 0.0
 	else:
-		var target: float = (
-			round(yaw * SNAP_STEPS)
-			/ SNAP_STEPS
-		)
-
-		yaw = move_toward(
-			yaw,
-			target,
-			SNAP_SPEED * delta
-		)
-
+		var target := clampf(snappedf(yaw, 0.46), -LIMIT, LIMIT)
+		yaw = move_toward(yaw, target, SNAP_SPEED * delta)
 	return not is_equal_approx(previous, yaw)

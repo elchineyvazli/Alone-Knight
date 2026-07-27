@@ -1,0 +1,77 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/main_menu_panel_skin.gd" id="1_panel"]
+[ext_resource type="Script" path="res://scripts/menu/profile/profile_loadout_panel.gd" id="2_loadout"]
+[ext_resource type="Script" path="res://scripts/menu/profile/profile_equipment_slot.gd" id="3_slot"]
+
+[node name="Loadout" type="Control"]
+offset_right = 310.0
+offset_bottom = 250.0
+mouse_filter = 2
+script = ExtResource("2_loadout")
+
+[node name="Card" type="PanelContainer" parent="."]
+offset_right = 310.0
+offset_bottom = 250.0
+mouse_filter = 1
+script = ExtResource("1_panel")
+accent = true
+strong = true
+
+[node name="Header" type="Label" parent="."]
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 294.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.94, 0.75, 0.39, 1)
+theme_override_font_sizes/font_size = 13
+text = "EQUIPMENT LOADOUT"
+
+[node name="Code" type="Label" parent="."]
+offset_left = 16.0
+offset_top = 38.0
+offset_right = 294.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.46, 0.53, 0.56, 1)
+theme_override_font_sizes/font_size = 8
+text = "FIELD-READY / VISUAL SLOT MANIFEST"
+
+[node name="Weapon" type="Control" parent="."]
+offset_left = 16.0
+offset_top = 68.0
+offset_right = 148.0
+offset_bottom = 120.0
+script = ExtResource("3_slot")
+slot = &"weapon"
+
+[node name="Shield" type="Control" parent="."]
+offset_left = 162.0
+offset_top = 68.0
+offset_right = 294.0
+offset_bottom = 120.0
+script = ExtResource("3_slot")
+slot = &"shield"
+
+[node name="Armor" type="Control" parent="."]
+offset_left = 16.0
+offset_top = 128.0
+offset_right = 148.0
+offset_bottom = 180.0
+script = ExtResource("3_slot")
+slot = &"armor"
+
+[node name="Helmet" type="Control" parent="."]
+offset_left = 162.0
+offset_top = 128.0
+offset_right = 294.0
+offset_bottom = 180.0
+script = ExtResource("3_slot")
+slot = &"helmet"
+
+[node name="Cape" type="Control" parent="."]
+offset_left = 16.0
+offset_top = 188.0
+offset_right = 294.0
+offset_bottom = 234.0
+script = ExtResource("3_slot")
+slot = &"cape"

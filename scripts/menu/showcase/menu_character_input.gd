@@ -2,168 +2,97 @@ class_name MenuCharacterInput
 extends Control
 
 signal drag_started
-signal drag_delta(
-	delta_x: float,
-	speed_x: float
-)
+signal drag_delta(delta_x: float, speed_x: float)
 signal drag_ended
 signal tapped
+signal turn_requested(direction: float)
 
-const TAP_DISTANCE: float = 18.0
-const TAP_TIME_MS: int = 330
-
-var pointer_active: bool = false
-var pointer_index: int = -1
-var press_position := Vector2.ZERO
-var total_distance: float = 0.0
-var press_time_ms: int = 0
-var last_time_ms: int = 0
+var pointer := MenuPointerTracker.new()
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	mouse_default_cursor_shape = (
-		Control.CURSOR_DRAG
-	)
+	mouse_default_cursor_shape = Control.CURSOR_DRAG
+	focus_mode = Control.FOCUS_ALL
 
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
-		_handle_touch(event)
-	elif event is InputEventScreenDrag:
-		_handle_touch_drag(event)
+		_touch(event)
+	elif (
+		event is InputEventScreenDrag
+		and pointer.matches(event.index)
+	):
+		_emit_motion(event.relative.x, event.position)
 	elif event is InputEventMouseButton:
-		_handle_mouse_button(event)
-	elif event is InputEventMouseMotion:
-		_handle_mouse_motion(event)
+		_mouse_button(event)
+	elif (
+		event is InputEventMouseMotion
+		and pointer.matches(-2)
+	):
+		if Input.is_mouse_button_pressed(
+			MOUSE_BUTTON_LEFT
+		):
+			_emit_motion(event.relative.x, event.position)
+	elif event is InputEventKey and event.pressed:
+		_key(event)
 
 
-func _handle_touch(
-	event: InputEventScreenTouch
-) -> void:
-	if event.pressed and not pointer_active:
-		_begin_pointer(
-			event.index,
-			event.position
-		)
-		accept_event()
-		return
-
-	if (
+func _touch(event: InputEventScreenTouch) -> void:
+	if event.pressed and not pointer.active:
+		_begin(event.index, event.position)
+	elif (
 		not event.pressed
-		and pointer_active
-		and event.index == pointer_index
+		and pointer.matches(event.index)
 	):
-		_end_pointer()
-		accept_event()
+		_end()
 
-
-func _handle_touch_drag(
-	event: InputEventScreenDrag
-) -> void:
-	if (
-		not pointer_active
-		or event.index != pointer_index
-	):
-		return
-
-	_apply_motion(
-		event.relative.x,
-		event.position
-	)
 	accept_event()
 
 
-func _handle_mouse_button(
-	event: InputEventMouseButton
-) -> void:
+func _mouse_button(event: InputEventMouseButton) -> void:
 	if event.button_index != MOUSE_BUTTON_LEFT:
 		return
 
-	if event.pressed and not pointer_active:
-		_begin_pointer(
-			-2,
-			event.position
-		)
+	if event.pressed and not pointer.active:
+		_begin(-2, event.position)
 	else:
-		_end_pointer()
+		_end()
 
 	accept_event()
 
 
-func _handle_mouse_motion(
-	event: InputEventMouseMotion
-) -> void:
-	if (
-		not pointer_active
-		or pointer_index != -2
-		or not Input.is_mouse_button_pressed(
-			MOUSE_BUTTON_LEFT
-		)
-	):
+func _key(event: InputEventKey) -> void:
+	if event.keycode in [KEY_LEFT, KEY_A]:
+		turn_requested.emit(-1.0)
+	elif event.keycode in [KEY_RIGHT, KEY_D]:
+		turn_requested.emit(1.0)
+	else:
 		return
 
-	_apply_motion(
-		event.relative.x,
-		event.position
-	)
 	accept_event()
 
 
-func _begin_pointer(
-	index: int,
-	position_value: Vector2
-) -> void:
-	pointer_active = true
-	pointer_index = index
-	press_position = position_value
-	total_distance = 0.0
-	press_time_ms = Time.get_ticks_msec()
-	last_time_ms = press_time_ms
+func _begin(index: int, position: Vector2) -> void:
+	grab_focus()
+	pointer.begin(index, position)
 	drag_started.emit()
 
 
-func _apply_motion(
+func _emit_motion(
 	delta_x: float,
-	position_value: Vector2
+	position: Vector2
 ) -> void:
-	var now: int = Time.get_ticks_msec()
-	var elapsed_ms: int = maxi(
-		now - last_time_ms,
-		1
-	)
-
-	total_distance = maxf(
-		total_distance,
-		press_position.distance_to(
-			position_value
-		)
-	)
-
-	var speed_x: float = (
-		delta_x
-		/ (float(elapsed_ms) / 1000.0)
-	)
-
-	last_time_ms = now
-	drag_delta.emit(delta_x, speed_x)
+	var motion := pointer.motion(delta_x, position)
+	drag_delta.emit(motion.x, motion.y)
+	accept_event()
 
 
-func _end_pointer() -> void:
-	if not pointer_active:
+func _end() -> void:
+	if not pointer.active:
 		return
 
-	var elapsed: int = (
-		Time.get_ticks_msec()
-		- press_time_ms
-	)
-
-	if (
-		total_distance <= TAP_DISTANCE
-		and elapsed <= TAP_TIME_MS
-	):
+	if pointer.finish():
 		tapped.emit()
 
 	drag_ended.emit()
-	pointer_active = false
-	pointer_index = -1
